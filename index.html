@@ -533,6 +533,17 @@ if((O.tv||0)<5){
  O.obs=(O.obs||'').split('\n').map(l=>l.startsWith('• Estrutura:')?'• Estrutura: segunda glúteos + quadríceps; terça costas + ombros; quarta posterior + glúteos; quinta peito + tríceps; sexta glúteos + pernas; sábado full body; domingo descanso ativo. Os exercícios de abdômen da série original (abdominal supra, elevação de pernas, prancha e abdominal na polia) foram trocados por versões seguras para diástase.':l).join('\n');
  O.fg='';O.tv=5}
 
+// ---------- ajuste: abdominais seguros (1 para cada abdominal da série) e flexão original ----------
+if((O.tv||0)<6){
+ const mk=(n,s,r,dc,o)=>{const x=X(n,s,r,dc,'Abdômen (seguro para diástase)');x.o=o;return x};
+ const RESP='Solte o ar no esforço e puxe o abdômen suavemente para dentro. Nunca prenda a respiração. Se aparecer abaulamento (cone) na linha do meio, pare e simplifique.';
+ const fix=(i,add)=>{const T=O.t[i];if(!T||!T.ex)return;T.ex=T.ex.filter(x=>!(x.g==CG||x.g=='Abdômen (seguro para diástase)'));add.forEach(a=>T.ex.push(a))};
+ fix(1,[mk('Abdominal na polia → Pallof press (anti-rotação)','3','12-15 por lado','45 s',RESP+' Substitui o abdominal na polia.'),mk('Prancha → Dead bug','3','8 por lado','45 s',RESP+' Substitui a prancha. Comece só com as pernas.')]);
+ fix(3,[mk('Abdominal supra → Dead bug','4','8 por lado','45 s',RESP+' Substitui o abdominal supra.'),mk('Abdominal infra → Deslize de calcanhar (heel slide)','3','12-15 por perna','45 s',RESP+' Substitui a elevação de pernas. Mantenha a lombar apoiada no chão.')]);
+ const T3=O.t[3];if(T3&&T3.ex){T3.ex.forEach(x=>{if(/^Flex.o de bra.o/.test(x.n)){x.n='Flexão de braço';x.r='máximo';x.o='Se a barriga abaular, faça com mãos no banco ou joelhos apoiados.'}})}
+ if(O.t[1]&&O.t[1].aq)O.t[1].aq='5 min esteira leve + mobilidade de ombro';
+ O.tv=6}
+
 // ---------- helpers de hábito ----------
 const dow=k=>{const p=k.split('-');return (new Date(+p[0],+p[1]-1,+p[2]).getDay()+6)%7};
 const hOn=(h,k)=>(h.dy||[0,1,2,3,4,5,6]).includes(dow(k));
