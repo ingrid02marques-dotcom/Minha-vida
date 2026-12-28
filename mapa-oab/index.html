@@ -1,22 +1,33 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meus mapas OAB</title>
+<link rel="stylesheet" href="mapas/fonte.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:15px/1.45 system-ui,sans-serif;background:#f6f3ee;color:#221c2e;max-width:900px;margin:auto;padding:16px}
-h1{font-size:1.5rem}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-input,button,select{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid #cfc6da;background:#fff;color:inherit}input{flex:1;min-width:180px}
-.map{background:#fff;border-radius:16px;border:1px solid #e3dccf;margin-bottom:20px;overflow:hidden}
-.center{background:#3d1f5c;color:#fff;text-align:center;padding:14px}.center h2{font-size:1.15rem}.center p{opacity:.85}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}@media screen and (max-width:560px){.g{grid-template-columns:1fr}}
-.b{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:8px;padding:10px}.b b{display:block;color:var(--c)}
-.f{border-top:1px dashed #d8d0c2;padding:10px 12px;font-size:.88rem}.f small{display:block;color:#6a6178;margin-bottom:6px}
-.done{border:2px solid #2b8a3e}label{float:right;cursor:pointer}
-@media print{body{background:#fff;max-width:none;padding:0}.bar,header,label,details{display:none}.map{break-inside:avoid;page-break-after:always}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.center{position:relative}.center svg{width:92px;height:92px;background:#fff;border-radius:50%;padding:14px;display:block;margin:6px auto}
-.story{margin:0 12px 12px;background:#fff3bf;border-radius:12px;padding:12px;font-weight:600;transform:rotate(-.6deg)}
-.trunk{width:6px;height:18px;background:#3d1f5c;margin:0 auto;border-radius:3px}
-.g{position:relative}.b{border:3px solid var(--c);border-radius:22px;text-align:center}.b svg{width:64px;height:64px;display:block;margin:0 auto 4px}
-.b .k{display:block;font-size:1.15rem;font-weight:800;color:var(--c);margin-bottom:4px}
-@media print{.g{grid-template-columns:1fr 1fr}.center svg{width:80px;height:80px}.b svg{width:52px;height:52px}body{font-size:13px}}
+body{font:13.5px/1.35 system-ui,sans-serif;background:#ece8e0;color:#14213d}
+header,.bar{max-width:794px;margin:12px auto;padding:0 12px}.bar{display:flex;gap:8px;flex-wrap:wrap}
+input,button{font:inherit;font-size:15px;padding:9px 14px;border-radius:10px;border:1px solid #c9c2b4;background:#fff;color:inherit}input[type=text],#q{flex:1;min-width:170px}
+.tema{margin:0 auto 18px;width:794px}.done .page{outline:4px solid #2b8a3e}
+.page{width:794px;height:1122px;background:#fffdf8;padding:26px 30px;margin-bottom:12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.top{background:#14213d;color:#fff;border-radius:9px;padding:8px 14px;display:flex;justify-content:space-between;font-weight:700}
+.pill{align-self:center;background:#ffd43b;border-radius:6px;padding:3px 14px;font-weight:800}
+h2{text-align:center;font-size:29px;line-height:1.1}.q{align-self:center;background:#fff3bf;border-radius:5px;padding:3px 14px;font-weight:700}
+.box{background:#fff;border:2px solid var(--c);border-radius:10px;padding:9px 11px;background:color-mix(in srgb,var(--c) 7%,#fff)}
+.tag{display:flex;align-items:center;gap:6px;color:var(--c);font-weight:800;text-transform:uppercase;font-size:12px;margin-bottom:4px}
+.tag svg{width:28px;height:28px;flex:none}.kw{display:block;font-size:15px;font-weight:800;margin-bottom:3px}
+.postit{background:#fff3a8;border-radius:3px;box-shadow:0 3px 8px #0002;border-top:12px solid #ffe066;padding:8px 12px;font:700 23px/1.1 Caveat,cursive;text-align:center}
+.radial{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(3,216px);gap:22px;margin-top:6px}
+.radial>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:4}
+.radial>div{position:relative;align-self:center}
+.core{background:#14213d;color:#fff;border-radius:18px;text-align:center;padding:14px 10px;border:5px solid #fff;outline:3px solid #14213d}
+.core svg{width:74px;height:74px;background:#fff;border-radius:50%;padding:10px}.core b{display:block;font-size:19px;line-height:1.15;margin-top:5px}
+.flow{display:flex;align-items:stretch;gap:6px}.flow span{flex:1;background:#e7f0ff;border-radius:7px;padding:8px;text-align:center;font-weight:700;display:flex;align-items:center;justify-content:center}
+.flow span:last-child{background:#e3f6e8;color:#1b6b34}.flow i{align-self:center;font-style:normal;font-weight:800}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:9px}
+.checks{display:flex;justify-content:space-around;gap:8px;border:2px dashed #5c677d;border-radius:10px;padding:8px;font-weight:700}
+.notes{flex:1;min-height:30px;border:1px solid #d9d4c7;border-radius:9px;padding:5px 10px;color:#8a8f9c;font-size:11px;font-weight:700;background:repeating-linear-gradient(#0000 0 25px,#e7e3d8 25px 26px)}
+.foot{display:flex;justify-content:space-between;gap:12px;font-size:11px;border-top:1px solid #ddd;padding-top:5px}
+ol,ul{padding-left:17px}
+label.st{display:block;text-align:center;font-size:18px;padding:8px}
+@media print{@page{size:A4;margin:0}body{background:#fff}header,.bar,label.st{display:none}.tema{margin:0;width:auto}.page{margin:0;break-after:page;outline:0!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <header><h1>Meus mapas OAB</h1><p id="n"></p></header>
 <div class="bar"><input id="q" placeholder="Buscar tema ou artigo"><button id="p">Só o que falta</button><button onclick="print()">Imprimir / PDF</button></div>
@@ -24,29 +35,61 @@ input,button,select{font:inherit;padding:9px 14px;border-radius:10px;border:1px 
 <script>const DISCIPLINAS=[];</script>
 <script src="mapas/etica.js"></script>
 <script src="mapas/etica-desenhos.js"></script>
+<script src="mapas/etica-fichas.js"></script>
 <script>
 let feitos=[];try{feitos=JSON.parse(localStorage.getItem('oab-feitos'))||[]}catch{}
 let falta=false;
-const labs=[["Regra","#0b7285"],["Atenção","#5b2a86"],["Pegadinha","#c92a2a"],["Caso","#2b8a3e"]];
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
-function draw(){
-  const m=document.getElementById('m'),q=document.getElementById('q').value.toLowerCase();m.textContent='';let total=0;
-  for(const d of DISCIPLINAS){d.mapas.forEach((x,i)=>{
-    total++;const id=d.nome+'|'+x[0],ok=feitos.includes(id);
-    if((falta&&ok)||!x.join(' ').toLowerCase().includes(q))return;
-    const a=el('article','map'+(ok?' done':'')),c=el('div','center');
-    const [ic,kw,cena]=d.desenhos[i];
-    const pic=n=>{const s=el('span');s.innerHTML=ICONES[n];return s};
-    c.append(el('small','',d.nome+' · '+(i+1)),pic(ic[0]),el('h2','',x[0]),el('p','',x[1]));
-    const g=el('div','g');labs.forEach(([n,cor],k)=>{const b=el('div','b');b.style.setProperty('--c',cor);b.append(pic(ic[k+1]),el('span','k',kw[k]),el('b','',n),el('span','',x[2+k]));g.append(b)});
-    const f=el('div','f'),l=el('label','',' Estudado'),cb=el('input');cb.type='checkbox';cb.checked=ok;l.prepend(cb);
-    cb.onchange=()=>{feitos=cb.checked?[...feitos,id]:feitos.filter(v=>v!==id);try{localStorage.setItem('oab-feitos',JSON.stringify(feitos))}catch{}draw()};
-    const t=el('details');t.append(el('summary','','Certo ou errado? '+x[7]),el('p','',x[8]==='C'?'CERTO':'ERRADO'));
-    f.append(l,el('small','','Base: '+x[6]),t);a.append(c,el('div','trunk'),g,el('div','story','💭 '+cena),f);m.append(a);
-  })}
-  document.getElementById('n').textContent=feitos.length+' de '+total+' mapas estudados';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const box=(cor,icone,titulo,corpo)=>`<div class="box" style="--c:${cor}"><div class="tag">${icone?ICONES[icone]:''}${titulo}</div>${corpo}</div>`;
+const lista=(a,t='ol')=>`<${t}>${a.map(v=>`<li>${esc(v)}</li>`).join('')}</${t}>`;
+function paginas(d,i){
+  const [titulo,ideia,regra,atencao,pega,caso,base,teste,gab]=d.mapas[i],[ic,kw,cena]=d.desenhos[i],[perg,analise,a,ta,b,tb,passos,fluxo,fixar]=d.fichas[i];
+  const num=String(i+1).padStart(3,'0');
+  const cab=`<div class="top"><span>MEUS MAPAS • OAB 2027</span><span>${esc(d.nome)}</span></div><div class="pill">MAPA ${num}</div><h2>${esc(titulo)}</h2><div class="q">${esc(perg)}</div>`;
+  const vs=`<div class="row">${box('#1c64b8','',esc(a),esc(ta))}${box('#c92a2a','',esc(b),esc(tb))}</div>`;
+  const fl=`<div class="flow">${fluxo.map(v=>`<span>${esc(v)}</span>`).join('<i>›</i>')}</div>`;
+  const chk=`<div class="checks">${fixar.map(v=>`<span>☐ ${esc(v)}</span>`).join('')}</div>`;
+  const pe=t=>`<div class="notes">MINHAS ANOTAÇÕES</div><div class="foot"><span><b>Base:</b> ${esc(base)}</span><span>${t}</span></div>`;
+  const linhas=[['#7048c8',127,108],['#e0a800',367,108],['#0b7285',607,108],['#44506b',127,346],['#c92a2a',607,346],['#d9780f',127,584],['#2b8a3e',367,584],['#2b6cb0',607,584]]
+    .map(([c,x,y])=>`<path stroke="${c}" d="M367 346 Q ${x} 346 ${x} ${y}"/>`).join('');
+  return `<section class="page">${cab}
+  <div class="radial"><svg viewBox="0 0 734 692" preserveAspectRatio="none">${linhas}</svg>
+   <div>${box('#7048c8',ic[1],'Regra-chave',`<span class="kw">${esc(kw[0])}</span>${esc(regra)}`)}</div>
+   <div class="postit">📌 ${esc(ideia)}</div>
+   <div>${box('#0b7285',ic[2],'Atenção',`<span class="kw">${esc(kw[1])}</span>${esc(atencao)}`)}</div>
+   <div>${box('#44506b','','Não confunda',`<b>${esc(a)}</b><br>${esc(ta)}<hr style="margin:7px 0;border:0;border-top:1px dashed #999"><b>${esc(b)}</b><br>${esc(tb)}`)}</div>
+   <div class="core">${ICONES[ic[0]]}<b>${esc(titulo)}</b></div>
+   <div>${box('#c92a2a',ic[3],'Pegadinha',`<span class="kw">${esc(kw[2])}</span>${esc(pega)}`)}</div>
+   <div>${box('#d9780f','','Passo mental',lista(passos))}</div>
+   <div>${box('#2b8a3e',ic[4],'Caso',`<span class="kw">${esc(kw[3])}</span>${esc(caso)}`)}</div>
+   <div>${box('#2b6cb0',ic[0],'Cena para lembrar',esc(cena))}</div>
+  </div>${fl}${chk}${pe('Ficha completa na próxima página')}</section>
+  <section class="page">${cab}
+  <div class="row" style="grid-template-columns:3fr 2fr;grid-auto-flow:row">${box('#1c64b8',ic[1],'Conceito-chave',esc(regra))}<div class="postit">${esc(ideia)}</div></div>
+  ${box('#7048c8',ic[4],'Caso-base',`${esc(caso)}<br><b>Por quê:</b> ${esc(analise)}`)}
+  <div class="row">${box('#2b8a3e',ic[2],'Exceção e atenção',esc(atencao))}${box('#c92a2a',ic[3],'Pegadinha de prova',esc(pega))}</div>
+  ${vs}${fl}
+  ${box('#2b8a3e','','Passo mental',lista(passos))}
+  ${box('#d9780f','','Teste • certo ou errado?',`${esc(teste)}<br><b style="color:#1b6b34">Resposta: ${gab==='C'?'CERTO':'ERRADO'}.</b>`)}
+  <div class="box" style="--c:#2b6cb0;display:flex;gap:14px;align-items:center">${ic.map(n=>`<span style="width:52px;height:52px;flex:none">${ICONES[n]}</span>`).join('')}<b>${esc(cena)}</b></div>
+  ${chk}${pe('Meus Mapas OAB · '+num)}</section>`;
 }
-document.getElementById('q').oninput=draw;
-document.getElementById('p').onclick=e=>{falta=!falta;e.target.textContent=falta?'Ver todos':'Só o que falta';draw()};
-draw();
+const temas=[];
+for(const d of DISCIPLINAS)d.mapas.forEach((x,i)=>{
+  const id=d.nome+'|'+x[0],el=document.createElement('article');el.className='tema';
+  el.innerHTML=paginas(d,i)+'<label class="st"><input type="checkbox"> Estudado</label>';
+  const cb=el.querySelector('input');cb.checked=feitos.includes(id);
+  cb.onchange=()=>{feitos=cb.checked?[...feitos,id]:feitos.filter(v=>v!==id);try{localStorage.setItem('oab-feitos',JSON.stringify(feitos))}catch{}filtrar()};
+  temas.push({id,el,texto:(x.join(' ')+d.fichas[i].join(' ')).toLowerCase()});document.getElementById('m').append(el);
+});
+function filtrar(){
+  const q=document.getElementById('q').value.toLowerCase();
+  for(const t of temas){const ok=feitos.includes(t.id);t.el.classList.toggle('done',ok);t.el.hidden=(falta&&ok)||!t.texto.includes(q)}
+  document.getElementById('n').textContent=feitos.length+' de '+temas.length+' mapas estudados';
+  document.getElementById('m').style.zoom=Math.min(1,innerWidth/806);
+}
+document.getElementById('q').oninput=filtrar;onresize=filtrar;
+onbeforeprint=()=>document.getElementById('m').style.zoom=1;onafterprint=filtrar;
+document.getElementById('p').onclick=e=>{falta=!falta;e.target.textContent=falta?'Ver todos':'Só o que falta';filtrar()};
+filtrar();
 </script></body></html>
