@@ -11,12 +11,19 @@ input,button,select{font:inherit;padding:9px 14px;border-radius:10px;border:1px 
 .f{border-top:1px dashed #d8d0c2;padding:10px 12px;font-size:.88rem}.f small{display:block;color:#6a6178;margin-bottom:6px}
 .done{border:2px solid #2b8a3e}label{float:right;cursor:pointer}
 @media print{body{background:#fff;max-width:none;padding:0}.bar,header,label,details{display:none}.map{break-inside:avoid;page-break-after:always}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.center{position:relative}.center svg{width:92px;height:92px;background:#fff;border-radius:50%;padding:14px;display:block;margin:6px auto}
+.story{margin:0 12px 12px;background:#fff3bf;border-radius:12px;padding:12px;font-weight:600;transform:rotate(-.6deg)}
+.trunk{width:6px;height:18px;background:#3d1f5c;margin:0 auto;border-radius:3px}
+.g{position:relative}.b{border:3px solid var(--c);border-radius:22px;text-align:center}.b svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.b .k{display:block;font-size:1.15rem;font-weight:800;color:var(--c);margin-bottom:4px}
+@media print{.g{grid-template-columns:1fr 1fr}.center svg{width:80px;height:80px}.b svg{width:52px;height:52px}body{font-size:13px}}
 </style></head><body>
 <header><h1>Meus mapas OAB</h1><p id="n"></p></header>
 <div class="bar"><input id="q" placeholder="Buscar tema ou artigo"><button id="p">Só o que falta</button><button onclick="print()">Imprimir / PDF</button></div>
 <main id="m"></main>
 <script>const DISCIPLINAS=[];</script>
 <script src="mapas/etica.js"></script>
+<script src="mapas/etica-desenhos.js"></script>
 <script>
 let feitos=[];try{feitos=JSON.parse(localStorage.getItem('oab-feitos'))||[]}catch{}
 let falta=false;
@@ -28,12 +35,14 @@ function draw(){
     total++;const id=d.nome+'|'+x[0],ok=feitos.includes(id);
     if((falta&&ok)||!x.join(' ').toLowerCase().includes(q))return;
     const a=el('article','map'+(ok?' done':'')),c=el('div','center');
-    c.append(el('small','',d.nome+' · '+(i+1)),el('h2','',x[0]),el('p','',x[1]));
-    const g=el('div','g');labs.forEach(([n,cor],k)=>{const b=el('div','b');b.style.setProperty('--c',cor);b.append(el('b','',n),el('span','',x[2+k]));g.append(b)});
+    const [ic,kw,cena]=d.desenhos[i];
+    const pic=n=>{const s=el('span');s.innerHTML=ICONES[n];return s};
+    c.append(el('small','',d.nome+' · '+(i+1)),pic(ic[0]),el('h2','',x[0]),el('p','',x[1]));
+    const g=el('div','g');labs.forEach(([n,cor],k)=>{const b=el('div','b');b.style.setProperty('--c',cor);b.append(pic(ic[k+1]),el('span','k',kw[k]),el('b','',n),el('span','',x[2+k]));g.append(b)});
     const f=el('div','f'),l=el('label','',' Estudado'),cb=el('input');cb.type='checkbox';cb.checked=ok;l.prepend(cb);
     cb.onchange=()=>{feitos=cb.checked?[...feitos,id]:feitos.filter(v=>v!==id);try{localStorage.setItem('oab-feitos',JSON.stringify(feitos))}catch{}draw()};
     const t=el('details');t.append(el('summary','','Certo ou errado? '+x[7]),el('p','',x[8]==='C'?'CERTO':'ERRADO'));
-    f.append(l,el('small','','Base: '+x[6]),t);a.append(c,g,f);m.append(a);
+    f.append(l,el('small','','Base: '+x[6]),t);a.append(c,el('div','trunk'),g,el('div','story','💭 '+cena),f);m.append(a);
   })}
   document.getElementById('n').textContent=feitos.length+' de '+total+' mapas estudados';
 }
