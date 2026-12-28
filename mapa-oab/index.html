@@ -4,7 +4,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:13.5px/1.35 system-ui,sans-serif;background:#ece8e0;color:#14213d}
 header,.bar{max-width:794px;margin:12px auto;padding:0 12px}.bar{display:flex;gap:8px;flex-wrap:wrap}
-input,button{font:inherit;font-size:15px;padding:9px 14px;border-radius:10px;border:1px solid #c9c2b4;background:#fff;color:inherit}input[type=text],#q{flex:1;min-width:170px}
+input,button,select{font:inherit;font-size:15px;padding:9px 14px;border-radius:10px;border:1px solid #c9c2b4;background:#fff;color:inherit}input[type=text],#q{flex:1;min-width:170px}
 .tema{margin:0 auto 18px;width:794px}.done .page{outline:4px solid #2b8a3e}
 .page{width:794px;height:1122px;background:#fffdf8;padding:26px 30px;margin-bottom:12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
 .top{background:#14213d;color:#fff;border-radius:9px;padding:8px 14px;display:flex;justify-content:space-between;font-weight:700}
@@ -30,12 +30,16 @@ label.st{display:block;text-align:center;font-size:18px;padding:8px}
 @media print{@page{size:A4;margin:0}body{background:#fff}header,.bar,label.st{display:none}.tema{margin:0;width:auto}.page{margin:0;break-after:page;outline:0!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <header><h1>Meus mapas OAB</h1><p id="n"></p></header>
-<div class="bar"><input id="q" placeholder="Buscar tema ou artigo"><button id="p">Só o que falta</button><button onclick="print()">Imprimir / PDF</button></div>
+<div class="bar"><select id="d"><option value="">Todas as disciplinas</option></select><input id="q" placeholder="Buscar tema ou artigo"><button id="p">Só o que falta</button><button onclick="print()">Imprimir / PDF</button></div>
 <main id="m"></main>
 <script>const DISCIPLINAS=[];</script>
 <script src="mapas/etica.js"></script>
 <script src="mapas/etica-desenhos.js"></script>
 <script src="mapas/etica-fichas.js"></script>
+<script src="mapas/icones-2.js"></script>
+<script src="mapas/constitucional.js"></script>
+<script src="mapas/civil.js"></script>
+<script src="mapas/processocivil.js"></script>
 <script>
 let feitos=[];try{feitos=JSON.parse(localStorage.getItem('oab-feitos'))||[]}catch{}
 let falta=false;
@@ -74,17 +78,19 @@ function paginas(d,i){
   <div class="box" style="--c:#2b6cb0;display:flex;gap:14px;align-items:center">${ic.map(n=>`<span style="width:52px;height:52px;flex:none">${ICONES[n]}</span>`).join('')}<b>${esc(cena)}</b></div>
   ${chk}${pe('Meus Mapas OAB · '+num)}</section>`;
 }
-const temas=[];
+const temas=[],sel=document.getElementById('d');
+for(const d of DISCIPLINAS)sel.add(new Option(d.nome));
+sel.onchange=()=>filtrar();
 for(const d of DISCIPLINAS)d.mapas.forEach((x,i)=>{
   const id=d.nome+'|'+x[0],el=document.createElement('article');el.className='tema';
   el.innerHTML=paginas(d,i)+'<label class="st"><input type="checkbox"> Estudado</label>';
   const cb=el.querySelector('input');cb.checked=feitos.includes(id);
   cb.onchange=()=>{feitos=cb.checked?[...feitos,id]:feitos.filter(v=>v!==id);try{localStorage.setItem('oab-feitos',JSON.stringify(feitos))}catch{}filtrar()};
-  temas.push({id,el,texto:(x.join(' ')+d.fichas[i].join(' ')).toLowerCase()});document.getElementById('m').append(el);
+  temas.push({id,el,disc:d.nome,texto:(x.join(' ')+d.fichas[i].join(' ')).toLowerCase()});document.getElementById('m').append(el);
 });
 function filtrar(){
   const q=document.getElementById('q').value.toLowerCase();
-  for(const t of temas){const ok=feitos.includes(t.id);t.el.classList.toggle('done',ok);t.el.hidden=(falta&&ok)||!t.texto.includes(q)}
+  for(const t of temas){const ok=feitos.includes(t.id);t.el.classList.toggle('done',ok);t.el.hidden=(falta&&ok)||(sel.value&&sel.value!==t.disc)||!t.texto.includes(q)}
   document.getElementById('n').textContent=feitos.length+' de '+temas.length+' mapas estudados';
   document.getElementById('m').style.zoom=Math.min(1,innerWidth/806);
 }
