@@ -544,6 +544,35 @@ if((O.tv||0)<6){
  if(O.t[1]&&O.t[1].aq)O.t[1].aq='5 min esteira leve + mobilidade de ombro';
  O.tv=6}
 
+// ---------- plano v7: recomposição (glúteo, pernas, cintura, gordura; diástase pequena) + cardápio ----------
+if((O.tv||0)<7){
+ const E=(n,s,r,dc,g,o)=>{const x=X(n,s,r,dc,g);if(o)x.o=o;return x};
+ const F='Força',CA='Cardio',CO='Core (diástase)';
+ const RESP='Solte o ar no esforço, sem prender a respiração. Se a barriga formar “cone”, pare e simplifique.';
+ const core=v=>[E('Respiração com ativação do abdômen profundo',v,'6 respirações','',CO,RESP),E('Dead bug',v,'8 por lado','45 s',CO),E('Bird dog',v,'8 por lado','45 s',CO),E('Pallof press',v,'10 por lado','45 s',CO),E('Prancha lateral com joelhos apoiados',v,'20-30 s por lado','45 s',CO)];
+ const NEW=[
+ {n:'A · Glúteo e posterior',aq:'5 min bike + ponte de glúteo e abdução com mini band (2x15)',ex:[E('Elevação pélvica (hip thrust)','4','8-12','2 min',F),E('Stiff com barra','4','8-10','2 min',F),E('Afundo búlgaro','3','8-12 por perna','90 s',F),E('Mesa flexora','3','10-12','60 s',F),E('Cadeira abdutora','4','15-20','60 s',F),...core('2')]},
+ {n:'B · Superiores + cardio',aq:'5 min esteira leve + mobilidade de ombro',ex:[E('Puxada frontal','3','10-12','75 s',F),E('Remada baixa','3','10-12','75 s',F),E('Supino inclinado com halteres','3','10-12','75 s',F),E('Desenvolvimento com halteres','3','10','75 s',F,'Sentada, com apoio nas costas.'),E('Elevação lateral','3','12-15','60 s',F),E('Tríceps corda na polia','2','12','60 s',F),E('Rosca direta','2','12','60 s',F),E('Cardio leve (bike ou caminhada inclinada)','','20 min','',CA)]},
+ {n:'C · Quadríceps',aq:'5 min bike + agachamento sem peso (2x10)',ex:[E('Agachamento no Smith ou hack','4','8-12','2 min',F),E('Leg press 45°','3','10-12','90 s',F),E('Afundo para trás','3','10 por perna','90 s',F),E('Cadeira extensora','3','12-15','60 s',F),E('Cadeira adutora','3','15','60 s',F),E('Panturrilha em pé ou sentada','4','15','45 s',F),...core('2')]},
+ {n:'D · Cardio + core',aq:'5 min caminhada leve',ex:[E('Caminhada inclinada, bike ou elíptico','','30-40 min','',CA,'Num ritmo em que ainda dê para falar.'),...core('3')]},
+ {n:'E · Glúteo completo',aq:'5 min bike + ponte de glúteo (2x15)',ex:[E('Elevação pélvica com pausa de 2 s','4','10-12','90 s',F),E('Agachamento sumô','3','10-12','90 s',F),E('Subida no banco','3','10 por perna','75 s',F),E('Coice na polia','3','12-15 por perna','45 s',F),E('Abdução no cabo','3','15 por perna','45 s',F)]},
+ {n:'Descanso ou caminhada',aq:'',ex:[]},{n:'Descanso ou caminhada',aq:'',ex:[]}];
+ for(let i=0;i<7;i++){const T=O.t[i];if(T&&T.ex&&T.ex.length){const c=JSON.parse(JSON.stringify(T));c.ex.forEach(x=>{x.d=false;x.sd=0});O.tmpl['Anterior · '+DIAS[i].slice(0,3)+' · '+(T.n||'Treino')]=c}}
+ const old={};for(let i=0;i<7;i++)((O.t[i]||{ex:[]}).ex).forEach(x=>{if(x.k)old[nrm(x.n)]=x.k});
+ NEW.forEach((D,i)=>{D.ex.forEach(x=>{const k=old[nrm(x.n)];if(k)x.k=k});O.t[i]=D});
+ O.obsAnt=O.obs;
+ O.obs='• Objetivo: recomposição corporal (mais glúteo e pernas, cintura mais fina, menos gordura).\n• Semana: seg glúteo e posterior; ter superiores + cardio; qua quadríceps; qui cardio + core; sex glúteo completo; fim de semana descanso ou caminhada.\n• Semanas 1-2: cargas moderadas. Semanas 3-8: termine cada série podendo fazer só mais 1 ou 2 reps; fechou o máximo da faixa, suba a carga. Semana 9: metade das séries.\n• Diástase: solte o ar na força. Se aparecer “cone”, dor, escape de urina ou peso na pelve, reduza a carga e procure fisioterapeuta pélvica. Evite por enquanto abdominal tradicional, elevação das duas pernas, russian twist e saltos.\n• Depois de 6-8 semanas sem “cone”, teste a prancha inclinada com as mãos no banco.\n• Passos: 7-10 mil por dia. Sono: 7-8 h.\n• A cada 8-12 semanas: repita a bioimpedância no mesmo aparelho e horário e meça cintura e quadril.';
+ // cardápio: preenche só os campos vazios (ordem: café, almoço, lanche, janta, ceia, pós-treino)
+ const CAFE=['2 ovos mexidos, 1 fatia de pão integral, 1 fatia de queijo minas, 1 banana e café sem açúcar','Tapioca (3 col. de sopa de goma) com 2 ovos e queijo, mamão e café sem açúcar','170 g de iogurte natural, 2 col. de sopa de aveia, morangos e 1 ovo cozido'];
+ const LANCHE=['170 g de iogurte natural, 1 fruta e 1 col. de sopa de aveia','1 fatia de pão integral com frango desfiado e 1 fruta','1 fruta, 1 fatia de queijo minas e 3 castanhas'];
+ const ARZ='4 col. de sopa de arroz, 1 concha de feijão, salada à vontade, legumes e 1 col. de chá de azeite';
+ const ALM=['120 g de frango grelhado, ','120 g de patinho moído, ','120 g de peixe assado, ','120 g de frango ao molho, ','120 g de carne magra, ','120 g de peixe ou frango, ','Refeição livre com moderação: comece pela salada e inclua uma proteína'];
+ const JAN=['100 g de peixe, 130 g de batata-doce, legumes e 1 col. de sopa de azeite','Omelete de 2 ovos com frango desfiado (50 g), salada e 1 fatia de pão integral','100 g de frango, 130 g de mandioca e salada com azeite','Sopa de legumes com 100 g de carne magra e 1 batata pequena','100 g de frango, 4 col. de sopa de arroz e legumes refogados','Wrap integral com 100 g de frango, salada e iogurte como molho','Omelete de 2 ovos com queijo, legumes e salada'];
+ for(let j=0;j<7;j++){const m=[CAFE[j%3],j<6?ALM[j]+ARZ:ALM[6],LANCHE[j%3],JAN[j],'170 g de iogurte natural desnatado com 1 col. de chá de chia',j<5?'1 dose de whey (30 g) com água, ou 200 ml de leite desnatado com 1 fruta':'Sem treino: não precisa'];
+  m.forEach((t,k)=>{if(!S.ali[j+'|'+k])S.ali[j+'|'+k]=t})}
+ O.dn='• Referência: cerca de 1.700 kcal e 120-135 g de proteína por dia. É uma estimativa, não substitui nutricionista.\n• Água: 2 a 2,5 L por dia.\n• Salada e legumes à vontade; meça o azeite.\n• Álcool, refrigerante, doces e frituras: deixe para ocasiões pontuais.\n• Trocas: frango, peixe, carne magra ou 3 ovos; arroz, batata, mandioca ou macarrão integral.\n• Meta: perder 0,3 a 0,5 kg por semana em média. Sem mudança em 3-4 semanas, ajuste as porções. Perdendo mais rápido, com tontura ou muito cansaço, coma mais.\n• Gravidez, amamentação, alergia ou problema de saúde: fale com um profissional antes.';
+ O.fg='';O.tv=7}
+
 // ---------- helpers de hábito ----------
 const dow=k=>{const p=k.split('-');return (new Date(+p[0],+p[1]-1,+p[2]).getDay()+6)%7};
 const hOn=(h,k)=>(h.dy||[0,1,2,3,4,5,6]).includes(dow(k));
@@ -684,7 +713,11 @@ V.thist=function(){const ks=Object.keys(O.tl).sort().reverse(),end=tod,wk0=addD(
  +cd('#2e7d32','Últimas 12 semanas',`<div class="hm84">${hm}</div><small style="color:var(--mu)">Verde escuro = treino completo · verde claro = parcial. Use “Finalizar treino” para registrar.</small>`)
  +cd('#e8912d','Evolução das cargas',prog.length?`<div class="sc"><table><tr><th style="text-align:left">Exercício</th><th>Início</th><th>Atual</th><th>Reg.</th></tr>${prog.map(p=>`<tr><td style="text-align:left">${esc(p.n)}</td><td>${esc(p.f.k)}</td><td><b>${esc(p.l.k)}</b></td><td>${p.c}</td></tr>`).join('')}</table></div>`:'<small style="color:var(--mu)">Anote a carga de cada exercício e toque em “Finalizar treino”: o app passa a mostrar sua evolução e sugere a última carga usada.</small>')
  +cd('#3b82c4','Histórico',ks.length?ks.slice(0,30).map(k=>`<div class="mi"><span class="ic">🏋️</span><div class="tt"><b>${esc(O.tl[k].n)}</b><small>${k.slice(8)}/${k.slice(5,7)} · ${W7[dow(k)]} · ${O.tl[k].ok} de ${O.tl[k].t} exercícios</small></div><button class="go" onclick="mut(()=>delete S.o.tl['${k}'])" aria-label="Remover">×</button></div>`).join(''):'<small style="color:var(--mu)">Nenhum treino finalizado ainda.</small>')};
-SUB.rot=[['rot','Hoje'],['rsem','Semana']];SUB.trn=[['trn','Treino'],['thist','Progresso']];
+SUB.rot=[['rot','Hoje'],['rsem','Semana']];SUB.trn=[['trn','Treino'],['dieta','Dieta'],['thist','Progresso']];
+V.dieta=function(){const j=O.dd??tdi,M=[[0,'Café da manhã'],[1,'Almoço'],[2,'Lanche'],[5,'Pós-treino'],[3,'Jantar'],[4,'Ceia']];
+ return `<div class="sub">${DIAS.map((d,i)=>`<button class="${i==j?'on':''}" onclick="mut(()=>S.o.dd=${i})">${d.slice(0,3)}${i==tdi?' •':''}</button>`).join('')}</div>`
+ +cd('#7cc243','Cardápio de '+DIAS[j].toLowerCase(),M.map(([k,n])=>`<label>${n}</label><textarea rows="3" style="width:100%" onchange="mut(()=>S.ali['${j}|${k}']=this.value)">${esc(S.ali[j+'|'+k]||'')}</textarea>`).join(''))
+ +cd('#6d4bc7','Orientações',`<textarea style="min-height:200px;width:100%" onchange="mut(()=>S.o.dn=this.value)">${esc(O.dn||'')}</textarea>`)};
 V.sem=V.rot;
 // estilos
 const st=document.createElement('style');st.textContent=`
