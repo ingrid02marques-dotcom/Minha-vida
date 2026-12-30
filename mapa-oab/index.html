@@ -29,9 +29,10 @@ ol,ul{padding-left:17px}
 label.st{display:block;text-align:center;font-size:18px;padding:8px}
 @media print{@page{size:A4;margin:0}body{background:#fff}header,.bar,label.st{display:none}.tema{margin:0;width:auto}.page{margin:0;break-after:page;outline:0!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1>Meus mapas OAB</h1><p id="n"></p></header>
-<div class="bar"><select id="d"><option value="">Todas as disciplinas</option></select><input id="q" placeholder="Buscar tema ou artigo"><button id="p">Só o que falta</button><button onclick="print()">Imprimir / PDF</button></div>
+<header><a href="../index.html" style="font-weight:700;color:#3d1f9c;text-decoration:none;font-size:15px">‹ Voltar ao Minha Vida</a><h1>Meus mapas OAB</h1><p id="n"></p></header>
+<div class="bar"><select id="d"></select><input id="q" placeholder="Buscar tema ou artigo"><button id="p">Só o que falta</button><button onclick="print()">Imprimir / PDF</button></div>
 <main id="m"></main>
+<div class="bar" id="nv"></div>
 <script>const DISCIPLINAS=[];</script>
 <script src="mapas/etica.js"></script>
 <script src="mapas/etica-desenhos.js"></script>
@@ -94,24 +95,33 @@ function paginas(d,i){
   <div class="box" style="--c:#2b6cb0;display:flex;gap:14px;align-items:center">${ic.map(n=>`<span style="width:52px;height:52px;flex:none">${ICONES[n]}</span>`).join('')}<b>${esc(cena)}</b></div>
   ${chk}${pe('Meus Mapas OAB · '+num)}</section>`;
 }
-const temas=[],sel=document.getElementById('d');
+const sel=document.getElementById('d'),par=new URLSearchParams(location.search);
 for(const d of DISCIPLINAS)sel.add(new Option(d.nome));
-sel.onchange=()=>filtrar();
-for(const d of DISCIPLINAS)d.mapas.forEach((x,i)=>{
-  const id=d.nome+'|'+x[0],el=document.createElement('article');el.className='tema';
-  el.innerHTML=paginas(d,i)+'<label class="st"><input type="checkbox"> Estudado</label>';
-  const cb=el.querySelector('input');cb.checked=feitos.includes(id);
-  cb.onchange=()=>{feitos=cb.checked?[...feitos,id]:feitos.filter(v=>v!==id);try{localStorage.setItem('oab-feitos',JSON.stringify(feitos))}catch{}filtrar()};
-  temas.push({id,el,disc:d.nome,texto:(x.join(' ')+d.fichas[i].join(' ')).toLowerCase()});document.getElementById('m').append(el);
-});
-function filtrar(){
-  const q=document.getElementById('q').value.toLowerCase();
-  for(const t of temas){const ok=feitos.includes(t.id);t.el.classList.toggle('done',ok);t.el.hidden=(falta&&ok)||(sel.value&&sel.value!==t.disc)||!t.texto.includes(q)}
-  document.getElementById('n').textContent=feitos.length+' de '+temas.length+' mapas estudados';
-  document.getElementById('m').style.zoom=Math.min(1,innerWidth/806);
+if(DISCIPLINAS.some(d=>d.nome===par.get('d')))sel.value=par.get('d');
+let um=par.has('i')?+par.get('i'):null;
+const todos=[];for(const d of DISCIPLINAS)d.mapas.forEach((x,i)=>todos.push({d,i,id:d.nome+'|'+x[0],texto:nrm(x.join(' ')+d.fichas[i].join(' '))}));
+function nrm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function cartao(t){
+  const el=document.createElement('article');el.className='tema'+(feitos.includes(t.id)?' done':'');
+  el.innerHTML=paginas(t.d,t.i)+'<label class="st"><input type="checkbox"> Estudado</label>';
+  const cb=el.querySelector('input');cb.checked=feitos.includes(t.id);
+  cb.onchange=()=>{feitos=cb.checked?[...feitos,t.id]:feitos.filter(v=>v!==t.id);try{localStorage.setItem('oab-feitos',JSON.stringify(feitos))}catch{}el.classList.toggle('done',cb.checked);conta()};
+  return el;
 }
-document.getElementById('q').oninput=filtrar;onresize=filtrar;
-onbeforeprint=()=>document.getElementById('m').style.zoom=1;onafterprint=filtrar;
-document.getElementById('p').onclick=e=>{falta=!falta;e.target.textContent=falta?'Ver todos':'Só o que falta';filtrar()};
+function conta(){document.getElementById('n').textContent=feitos.length+' de '+todos.length+' mapas estudados'}
+function filtrar(){
+  const q=nrm(document.getElementById('q').value),m=document.getElementById('m'),nv=document.getElementById('nv');
+  const daDisc=todos.filter(t=>t.d.nome===sel.value);
+  let l=q?todos.filter(t=>t.texto.includes(q)).slice(0,10):um!==null&&daDisc[um]?[daDisc[um]]:daDisc.filter(t=>!(falta&&feitos.includes(t.id)));
+  m.textContent='';nv.textContent='';for(const t of l)m.append(cartao(t));
+  if(um!==null&&!q){const b=(rot,j,ok)=>{const e=document.createElement('button');e.textContent=rot;e.disabled=!ok;e.style.flex=1;e.onclick=()=>{um=j;filtrar();scrollTo(0,0)};nv.append(e)};
+    b('‹ Anterior',um-1,um>0);b('Todos da matéria',null,true);b('Próximo ›',um+1,um<daDisc.length-1)}
+  conta();ajusta();
+}
+function ajusta(){document.getElementById('m').style.zoom=Math.min(1,innerWidth/806)}
+sel.onchange=()=>{um=null;filtrar()};
+document.getElementById('q').oninput=filtrar;onresize=ajusta;
+onbeforeprint=()=>document.getElementById('m').style.zoom=1;onafterprint=ajusta;
+document.getElementById('p').onclick=e=>{falta=!falta;um=null;e.target.textContent=falta?'Ver todos':'Só o que falta';filtrar()};
 filtrar();
 </script></body></html>
